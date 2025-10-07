@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To My Love, Owami 💌</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Sacramento&family=Quicksand:wght@400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top left, #ffe0e9, #bdf3ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .envelope {
+      position: relative;
+      width: 340px;
+      height: 220px;
+      background: #fff0f6;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      overflow: hidden;
+      cursor: pointer;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: #ff80a0;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 2;
+    }
+
+    .letter {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 25px;
+      transform: translateY(100%);
+      transition: transform 1s ease;
+      text-align: center;
+      border-radius: 10px;
+      overflow-y: auto;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .envelope.open .letter {
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3em;
+      color: #e91e63;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(233,30,99,0.4);
+    }
+
+    p {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.05em;
+      line-height: 1.6em;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    footer {
+      font-family: 'Sacramento', cursive;
+      font-size: 1.5em;
+      margin-top: 10px;
+      color: #e91e63;
+      text-shadow: 0 0 8px rgba(255,0,90,0.4);
+    }
+
+    .hint {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.95em;
+      color: #666;
+      font-style: italic;
+      animation: fadeInOut 3s ease-in-out infinite;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      color: #ff4d6d;
+      animation: floatUp 6s infinite ease-in;
+      opacity: 0.8;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <h1>Dear Owami 💖</h1>
+      <p>Hey my love,</p>
+      <p>I just want to say I’m really sorry about today 😔. I took your phone, and I know you thought it was lost — but it was with me the whole time. I didn’t mean to make you worry, and I hope you can forgive me, my baby. 💕</p>
+      <p>The past four days we spent together have been unforgettable. Every smile, every laugh, every hug — it all meant the world to me. You make my days brighter and my heart softer. 🌸</p>
+      <p>I can’t wait to see you again when the next school holiday comes. Until then, I’ll be missing you like crazy. You’re my peace, my happiness, and my forever person. ❤️</p>
+      <footer>Forever yours,<br>Mpho 💞</footer>
+    </div>
+    <div class="hint">💌 Tap to open</div>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+    });
+
+    // floating hearts
+    const colors = ['#ff4d6d', '#ff8098', '#ff99ac', '#ffb3c1'];
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 25 + 15 + 'px';
+      heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.animationDuration = 5 + Math.random() * 3 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 400);
+  </script>
+
+</body>
+</html>
